@@ -1,0 +1,13 @@
+{
+  "currency": "EUR",
+  "taxNote": "inkl. 20 % USt.",
+  "payment": "Bezahlt wird vor Ort mit Karte oder bar. Online reserviert ihr nur.",
+  "cancellation": "Stornieren ist bis 48 Stunden vor Spielbeginn kostenlos.",
+  "groups": [
+    { "players": 2, "price": 70 },
+    { "players": 3, "price": 96 },
+    { "players": 4, "price": 116 },
+    { "players": 5, "price": 135 },
+    { "players": 6, "price": 150 }
+  ]
+}

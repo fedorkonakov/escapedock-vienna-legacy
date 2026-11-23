@@ -1,0 +1,29 @@
+{
+  "timezone": "Europe/Vienna",
+  "slotMinutes": 60,
+  "bufferMinutes": 30,
+  "bookingHorizonDays": 90,
+  "leadTimeMinutes": 60,
+  "openingHours": [
+    { "days": [1, 2, 3, 4], "label": "Montag bis Donnerstag", "open": "14:00", "close": "23:30" },
+    { "days": [5], "label": "Freitag", "open": "14:00", "close": "01:00" },
+    { "days": [6], "label": "Samstag", "open": "10:00", "close": "01:00" },
+    { "days": [0], "label": "Sonntag und Feiertag", "open": "10:00", "close": "22:00" }
+  ],
+  "slots": {
+    "weekday": ["14:30", "16:00", "17:30", "19:00", "20:30", "22:00"],
+    "friday": ["14:30", "16:00", "17:30", "19:00", "20:30", "22:00", "23:30"],
+    "saturday": ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00", "20:30", "22:00", "23:30"],
+    "sunday": ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00", "20:30"]
+  },
+  "closedDates": ["2026-12-24", "2026-12-31"],
+  "blocked": [
+    { "room": "schleuse", "weekday": 2, "time": "14:30", "reason": "Wartung der Wassertechnik" },
+    { "room": "blackout", "weekday": 1, "time": "14:30", "reason": "Wartung der Lichtsteuerung" }
+  ],
+  "occupancy": {
+    "note": "Simulierte Auslastung durch andere Gäste. Deterministisch aus Raum, Datum und Uhrzeit berechnet, damit sie bei jedem Laden gleich bleibt.",
+    "rate": 0.32,
+    "weekendRate": 0.5
+  }
+}
