@@ -198,6 +198,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: end;
   gap: 24px 64px;
 }
+/* Auf schmalen Bildschirmen untereinander statt zwei gequetschter Spalten (F-11) */
+@media (max-width: 860px) {
+  .section-head.split { grid-template-columns: 1fr; gap: 18px; }
+}
 .section-lead { color: var(--ink-2); font-size: var(--step-1); line-height: 1.5; margin: 0; max-width: 58ch; }
 
 /* 5. Typografie */
@@ -319,12 +323,21 @@ strong { font-weight: 650; color: var(--ink); }
   border-bottom: 1px solid transparent;
   view-transition-name: site-header;
 }
-.site-header.is-solid {
+/* Hintergrund und Unschärfe liegen auf ::before. Läge backdrop-filter auf dem Header selbst,
+   wäre er der Bezugsrahmen für das fixierte mobile Menü und würde es abschneiden (F-10). */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgb(10 18 20 / 0.82);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom-color: var(--line);
+  opacity: 0;
+  transition: opacity 0.4s;
 }
+.site-header.is-solid::before { opacity: 1; }
+.site-header.is-solid { border-bottom-color: var(--line); }
 .header-inner {
   height: 100%;
   display: flex;
@@ -410,8 +423,7 @@ strong { font-weight: 650; color: var(--ink); }
   .nav {
     position: fixed;
     inset: var(--header-h) 0 0;
-    background: rgb(10 18 20 / 0.97);
-    backdrop-filter: blur(16px);
+    background: var(--bg);
     padding: 28px var(--gutter) 40px;
     clip-path: inset(0 0 100% 0);
     visibility: hidden;

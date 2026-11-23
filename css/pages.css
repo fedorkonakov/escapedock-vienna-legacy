@@ -110,7 +110,7 @@
   background:
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 120px),
     linear-gradient(180deg, #0c1618, #091012);
-  transition: transform 1.5s var(--ease-io) 0.25s;
+  transition: transform 1.2s var(--ease-io) 0.1s;
 }
 .hero-door::before { border-right: 1px solid rgb(255 194 122 / 0.9); box-shadow: 8px 0 60px rgb(255 178 92 / 0.55); }
 .hero-door::after { border-left: 1px solid rgb(255 194 122 / 0.9); }
@@ -410,7 +410,7 @@
 /* Blackout: der Raum ist dunkel, der Mauszeiger ist die Taschenlampe */
 .chapter[data-flashlight]::before {
   background:
-    radial-gradient(240px circle at var(--mx) var(--my), transparent 0, rgb(4 8 9 / 0.55) 55%, rgb(4 8 9 / 0.94) 100%),
+    radial-gradient(300px circle at var(--mx) var(--my), transparent 0, rgb(4 8 9 / 0.45) 55%, rgb(4 8 9 / 0.86) 100%),
     linear-gradient(90deg, rgb(10 18 20 / 0.7) 0%, transparent 60%),
     linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 70%, rgb(10 18 20 / 0.9) 100%);
 }

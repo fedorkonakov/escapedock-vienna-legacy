@@ -55,8 +55,8 @@
 .stepper li[aria-current] .n { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); font-weight: 700; }
 .stepper li.is-done .n { border-color: var(--amber); color: var(--amber); }
 @media (max-width: 640px) {
+  /* Nur Ziffern; welcher Schritt aktiv ist, steht direkt darunter in der Schritt-Überschrift */
   .stepper .t { display: none; }
-  .stepper li[aria-current] .t { display: inline; }
 }
 
 /* ---------- Raster ---------- */
@@ -80,7 +80,7 @@
   font-weight: 800;
   text-transform: uppercase;
   line-height: 0.95;
-  margin-bottom: 4px;
+  margin-bottom: 14px;
 }
 .step-title .mono { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; color: var(--amber); font-weight: 600; }
 .step-title:focus-visible { outline-offset: 8px; }

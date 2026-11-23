@@ -16,14 +16,14 @@ function openHero() {
   hero.classList.add('is-open');
   const reveal = () => hero.querySelectorAll('[data-split], [data-reveal]').forEach((n) => n.classList.add('is-in'));
   if (reduceMotion) { reveal(); return; }
-  setTimeout(reveal, 650);
+  setTimeout(reveal, 520);
   setTimeout(() => hero.querySelector('.hero-door')?.classList.add('is-gone'), 2000);
 }
 const heroImg = hero?.querySelector('.layer-bg img');
 if (heroImg && !heroImg.complete) {
   heroImg.addEventListener('load', openHero, { once: true });
   heroImg.addEventListener('error', openHero, { once: true });
-  setTimeout(openHero, 1400); // spätestens jetzt, auch bei langsamer Verbindung
+  setTimeout(openHero, 900); // spätestens jetzt, auch bei langsamer Verbindung
 } else {
   requestAnimationFrame(openHero);
 }
