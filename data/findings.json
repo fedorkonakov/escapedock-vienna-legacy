@@ -1,0 +1,52 @@
+{
+  "findings": [
+    {
+      "id": "F-01", "title": "Hero-Überschrift drückt die Buttons unter den sichtbaren Bereich", "severity": "mittel", "status": "behoben",
+      "found": "Visuelle Prüfung bei 1440 x 900 (Vorbereitung M-04)", "date": "23.11.2026",
+      "observed": "Die vierzeilige h1 war bei 1440 x 900 über 550 px hoch; Buchen-Button und Live-Zeile lagen unter dem Falz.",
+      "cause": "Schriftgröße nur an der Breite (vw) ausgerichtet, nicht an der Höhe des Fensters.",
+      "fix": "Größe mit clamp(3rem, min(1rem + 5.6vw, 12.5svh), 7.6rem) auch an die Höhe gebunden, Zeilen auf drei reduziert.",
+      "retest": "Bei 1440 x 900 sind Überschrift, Text, beide Buttons und die Live-Zeile im ersten Bildschirm. Enthalten in Commit c1b10eb."
+    },
+    {
+      "id": "F-02", "title": "Umlaut-Punkte in Großbuchstaben abgeschnitten", "severity": "mittel", "status": "behoben",
+      "found": "Visuelle Prüfung der Startseite", "date": "23.11.2026",
+      "observed": "\"Vier Räume\" und \"Gebaut für Getreide\" wurden als RAUME und FUR angezeigt.",
+      "cause": "Die Zeilen-Animation blendet über overflow: hidden ein; bei line-height 0.9 lagen die Punkte über Ä und Ü außerhalb der Zeilenbox.",
+      "fix": "Zeilenbox oben um 0.16em erweitert und mit negativem Margin ausgeglichen, Layout bleibt gleich.",
+      "retest": "RÄUME und FÜR vollständig sichtbar. Enthalten in Commit 449d44c."
+    },
+    {
+      "id": "F-03", "title": "Öffnungszeiten brechen in der Karte um", "severity": "niedrig", "status": "behoben",
+      "found": "Visuelle Prüfung des Abschnitts Anfahrt bei 1440 px", "date": "23.11.2026",
+      "observed": "\"14:00 bis 23:30\" stand in zwei Zeilen, die Tabelle wirkte unruhig.",
+      "cause": "Schmale dritte Spalte, Zeitangabe ohne white-space: nowrap.",
+      "fix": "Zeitspalte mit nowrap und kleinerer Monospace-Schrift.",
+      "retest": "Alle Zeilen einzeilig bei 1440 und 1024 px. Enthalten in Commit c1b10eb."
+    },
+    {
+      "id": "F-04", "title": "Fehlende Datei data/version.json erzeugt auf jeder Seite einen 404", "severity": "niedrig", "status": "behoben",
+      "found": "Network-Tab im Browser (Vorbereitung M-06)", "date": "23.11.2026",
+      "observed": "GET data/version.json antwortete auf allen Seiten mit 404, die Konsole zeigte einen Fehler.",
+      "cause": "Die Versionszeile im Footer lädt die Datei, sie war aber noch nicht erzeugt.",
+      "fix": "_dev/version.mjs schreibt die Datei aus dem Git-Stand (Commit, Tag, Datum) vor jedem Upload; die Datei ist bewusst nicht im Repository.",
+      "retest": "Kein 404 mehr, Footer zeigt Version, Commit und Datum. Test A-36 prüft die Datei."
+    },
+    {
+      "id": "F-05", "title": "Raumbilder wurden doppelt geladen", "severity": "mittel", "status": "behoben",
+      "found": "Network-Tab, Räume-Seite", "date": "23.11.2026",
+      "observed": "Für jedes Raumbild erschien zuerst ein abgebrochener Request (ERR_ABORTED) auf die 1024er-Datei, dann der richtige Request.",
+      "cause": "Die Hilfsfunktion picture() setzte src vor srcset und sizes. Der Browser startete den Download sofort und verwarf ihn danach.",
+      "fix": "Reihenfolge geändert: loading, sizes, srcset, erst dann src.",
+      "retest": "Je Bild genau ein Request in passender Größe (z. B. 640 px in der Buchungsauswahl)."
+    },
+    {
+      "id": "F-06", "title": "Kalender über 900 px hoch", "severity": "niedrig", "status": "behoben",
+      "found": "Visuelle Prüfung Buchung Schritt 2 bei 1440 px", "date": "23.11.2026",
+      "observed": "Die Tage waren quadratisch und bis zu 120 px hoch; die Startzeiten lagen weit unter dem Falz.",
+      "cause": "aspect-ratio: 1 bei breiter Formularspalte.",
+      "fix": "Feste Höhe mit clamp(46px, 4.6vw, 58px), mindestens 44 px Tippfläche bleiben.",
+      "retest": "Kalender und Startzeiten passen gemeinsam auf einen Bildschirm bei 1440 x 900."
+    }
+  ]
+}

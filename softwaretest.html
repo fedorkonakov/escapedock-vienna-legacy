@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de-AT" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Softwaretest: Requirements, Testläufe und Findings | EscapeDock Vienna</title>
+  <meta name="description" content="Integrierter Softwaretest der Legacy-Website: Requirements, automatische Tests direkt im Browser, manuelles Testprotokoll mit Evidenz und dokumentierte Findings.">
+  <meta name="theme-color" content="#0a1214">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://fedor.it-tools.me/softwaretest.html">
+  <link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/softwaretest.js"></script>
+</head>
+<body class="page-qa">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<!-- @header -->
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+        <rect x="18.5" y="7" width="3" height="27" fill="#f0a24b"/>
+        <rect class="door-l" x="7" y="7" width="11" height="27" fill="currentColor"/>
+        <rect class="door-r" x="22" y="7" width="11" height="27" fill="currentColor"/>
+        <rect x="7" y="34" width="26" height="1.5" fill="#f0a24b" opacity="0.6"/>
+      </svg>
+      <span class="brand-word"><span class="brand-name">EscapeDock</span><span class="brand-city">Vienna</span></span>
+      <span class="visually-hidden">, zur Startseite</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="raeume.html">Räume</a></li>
+        <li><a href="index.html#ablauf">Ablauf</a></li>
+        <li><a href="index.html#preise">Preise</a></li>
+        <li><a href="index.html#besuch">Anfahrt</a></li>
+        <li><a href="softwaretest.html" aria-current="page">Softwaretest</a></li>
+        <li><a href="https://konakov.it-tools.me/" rel="noopener">Gutscheine<span class="ext-icon" aria-hidden="true">↗</span><span class="visually-hidden"> (WordPress-Shop)</span></a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="buchen.html">Raum buchen</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="buchen.html">Raum buchen</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span><span class="menu-label">Menü</span>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main">
+  <section class="page-hero qa-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="kicker">Qualität</p>
+      <h1 id="page-title" class="lines" data-split data-reveal-split><span class="line"><span>Softwaretest</span></span></h1>
+      <p class="section-lead">Diese Seite prüft die Website gegen ihre eigenen Requirements. Die automatischen Tests laufen hier direkt im Browser und laden dafür jede Seite in einem unsichtbaren Rahmen. Was sich nicht automatisieren lässt, steht im manuellen Protokoll mit Evidenz. Gefundene Fehler und ihre Behebung sind unten dokumentiert.</p>
+
+      <div class="qa-board" aria-label="Ergebnis des letzten Testlaufs">
+        <div class="panel qa-stat total" data-stat="total"><span class="num">0</span><span class="lbl">Automatische Tests</span></div>
+        <div class="panel qa-stat pass" data-stat="pass"><span class="num">0</span><span class="lbl">Pass</span></div>
+        <div class="panel qa-stat fail" data-stat="fail"><span class="num">0</span><span class="lbl">Fail</span></div>
+        <div class="panel qa-stat blocked" data-stat="blocked"><span class="num">0</span><span class="lbl">Blocked</span></div>
+      </div>
+      <div class="qa-progress" aria-hidden="true"><span data-progress></span></div>
+      <div class="qa-controls">
+        <button class="btn btn-primary" type="button" data-run>Tests ausführen <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost" type="button" data-export>Testprotokoll als CSV</button>
+        <p class="status-line is-loading" data-run-status role="status"><span class="dot" aria-hidden="true"></span><span data-text>Testdaten werden geladen</span></p>
+      </div>
+      <p class="qa-meta" data-qa-meta></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="qa-tabs" aria-label="Abschnitte des Softwaretests">
+      <a href="#requirements">Requirements</a>
+      <a href="#automatisch">Automatische Tests</a>
+      <a href="#manuell">Manuelle Tests</a>
+      <a href="#findings">Findings</a>
+      <a href="#methode">Methode</a>
+    </nav>
+  </div>
+
+  <section class="qa-section" id="requirements" aria-labelledby="req-title">
+    <div class="wrap">
+      <h2 id="req-title">Requirements</h2>
+      <p class="section-lead">13 Anforderungen, abgeleitet aus dem Legacy-Projektauftrag und den gemeinsamen Qualitäts-Requirements GEN-01 bis GEN-10. Der Status ergibt sich aus den zugeordneten Tests.</p>
+      <div class="req-grid" data-reqs></div>
+    </div>
+  </section>
+
+  <section class="qa-section" id="automatisch" aria-labelledby="auto-title">
+    <div class="wrap">
+      <h2 id="auto-title">Automatische Tests</h2>
+      <p class="section-lead">Unit-Tests der Buchungslogik, Datentests der JSON-Dateien, API-Tests und Oberflächentests in echten Seitenansichten bei 375, 768 und 1280 px. Ein Test ist BLOCKED, wenn seine Vorbedingung hier nicht erfüllt ist, etwa HTTPS auf localhost.</p>
+      <div class="table-wrap">
+        <table class="qa-table">
+          <caption>Automatische Testfälle mit Ergebnis des letzten Laufs</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Kategorie</th><th scope="col">Test und Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich, Evidenz</th><th scope="col">Status</th><th scope="col">Dauer</th></tr></thead>
+          <tbody data-tests></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="qa-section" id="manuell" aria-labelledby="manual-title">
+    <div class="wrap">
+      <h2 id="manual-title">Manuelle Tests</h2>
+      <p class="section-lead">Tastatur, Screenreader-Baum, zweiter Browser, echte Viewports und das Deployment lassen sich nicht sinnvoll im selben Browser automatisieren. Diese Tests wurden von Hand durchgeführt; jede Zeile nennt Browser, Ansicht und Zeitpunkt.</p>
+      <div class="table-wrap">
+        <table class="qa-table">
+          <caption>Manuelles Testprotokoll</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Test, Vorbedingung</th><th scope="col">Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich</th><th scope="col">Status</th><th scope="col">Evidenz</th></tr></thead>
+          <tbody data-manual></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="qa-section" id="findings" aria-labelledby="findings-title">
+    <div class="wrap">
+      <h2 id="findings-title">Findings und Verbesserungen</h2>
+      <p class="section-lead" data-findings-summary>Findings werden geladen.</p>
+      <div class="findings-list" data-findings></div>
+    </div>
+  </section>
+
+  <section class="qa-section" id="methode" aria-labelledby="method-title">
+    <div class="wrap prose">
+      <h2 id="method-title">Methode</h2>
+      <p>Jedes Requirement ist so formuliert, dass PASS und FAIL eindeutig sind. Pro Requirement gibt es mindestens einen Test, beim Kernprozess Buchung zusätzlich Negativ-, Grenzwert- und Recovery-Tests.</p>
+      <h3>Teststufen</h3>
+      <ul>
+        <li>Unit-Tests: die Funktionen aus <code>js/booking-core.js</code>, die auch die Buchungsseite verwendet (Startzeiten, Belegung, Validierung, Buchungsnummer).</li>
+        <li>Datentests: Schema und Konsistenz von <code>rooms.json</code>, <code>schedule.json</code> und <code>prices.json</code>, Erreichbarkeit aller Bilder.</li>
+        <li>API-Tests: Antwortformat von Open-Meteo und Nager.Date sowie der Nachweis, dass ohne Zustimmung keine Anfrage an fremde Server geht.</li>
+        <li>Oberflächentests: jede Seite wird in einem unsichtbaren iframe geladen und dort geprüft (Semantik, Breite, Links, Labels, Fehlerfreiheit). Der Ende-zu-Ende-Test klickt eine Buchung durch und stellt eure eigenen Reservierungen danach wieder her.</li>
+        <li>Manuelle Tests: Tastatur, Accessibility-Baum, zweiter Browser, Smartphone-Ansicht und das Deployment.</li>
+      </ul>
+      <h3>Ablauf bei einem Fehler</h3>
+      <p>Requirement prüfen, Test ausführen, Ergebnis hier sichtbar machen, Finding mit Ursache dokumentieren, Verbesserung als eigenen Git-Commit umsetzen, Test erneut ausführen. Der Commit steht beim jeweiligen Finding.</p>
+      <h3>Selbst ausführen</h3>
+      <p>Oben auf "Tests ausführen" klicken. Der Lauf dauert etwa 30 Sekunden, das Ergebnis bleibt in diesem Browser gespeichert und lässt sich als CSV im Format der Testprotokoll-Vorlage exportieren.</p>
+    </div>
+  </section>
+  <div class="qa-frames" data-qa-frames aria-hidden="true"></div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="18.5" y="7" width="3" height="27" fill="#f0a24b"/>
+            <rect class="door-l" x="7" y="7" width="11" height="27" fill="currentColor"/>
+            <rect class="door-r" x="22" y="7" width="11" height="27" fill="currentColor"/>
+          </svg>
+          <span class="brand-word"><span class="brand-name">EscapeDock</span><span class="brand-city">Vienna</span></span>
+          <span class="visually-hidden">, zur Startseite</span>
+        </a>
+        <p>Vier Escape Rooms in einem Getreidespeicher von 1928 am Freudenauer Hafen.</p>
+      </div>
+      <div>
+        <h2>Besuch</h2>
+        <ul>
+          <li><a href="index.html#besuch">Freudenauer Hafenstraße, 1020 Wien</a></li>
+          <li><a href="index.html#besuch">Öffnungszeiten</a></li>
+          <li><a href="mailto:hallo@escapedock.example">hallo@escapedock.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Spielen</h2>
+        <ul>
+          <li><a href="raeume.html">Alle Räume</a></li>
+          <li><a href="buchen.html">Raum buchen</a></li>
+          <li><a href="buchen.html#meine">Meine Reservierungen</a></li>
+          <li><a href="https://konakov.it-tools.me/" rel="noopener">Gutscheine im Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="softwaretest.html">Softwaretest</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><button class="consent-settings" type="button" data-consent-open>Live-Daten einstellen</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>EscapeDock Vienna ist ein fiktives Unternehmen. Studienprojekt Webentwicklung und E-Commerce, HWG Wien, WS 2026/27.</p>
+      <p>Bilder für dieses Projekt mit KI erzeugt.</p>
+      <p class="mono" data-version>Legacy-Version 1.0</p>
+    </div>
+  </div>
+</footer>
+<div class="consent" data-consent role="region" aria-labelledby="consent-title" hidden>
+  <h2 id="consent-title">Live-Daten laden?</h2>
+  <p>Diese Seite setzt keine Cookies. Für das Wetter in Wien und die österreichischen Feiertage fragt dein Browser zwei offene Schnittstellen ab: Open-Meteo und Nager.Date. Dabei sehen diese Dienste deine IP-Adresse. Ohne Zustimmung nutzen wir eine lokale Feiertagsliste und zeigen kein Wetter. Mehr dazu in der <a class="text-link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <div class="consent-actions">
+    <button class="btn btn-primary btn-sm" type="button" data-consent-choice="granted">Live-Daten erlauben</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-consent-choice="denied">Ohne Live-Daten</button>
+  </div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<!-- /@footer -->
+</body>
+</html>

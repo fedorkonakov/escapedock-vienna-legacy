@@ -1,0 +1,20 @@
+{
+  "project": "EscapeDock Vienna, Legacy-Website",
+  "url": "https://fedor.it-tools.me/",
+  "basis": "Legacy-Projekt laut LV-Unterlagen (HTML/CSS, JavaScript, REST/JSON, Git, Deployment, integrierter Softwaretest) und die gemeinsamen Qualitäts-Requirements GEN-01 bis GEN-10 des Kurses, auf die Legacy-Seite übertragen.",
+  "requirements": [
+    { "id": "L-01", "title": "Struktur und Semantik", "text": "Jede Seite hat lang, Titel, Beschreibung, genau eine h1, Landmarks (header, nav, main, footer) und eine Überschriftenfolge ohne Sprünge.", "source": "HTML/CSS, GEN-04", "tests": ["A-01", "A-02", "A-03"] },
+    { "id": "L-02", "title": "Responsive Layout", "text": "Bei 375 px, 768 px und 1440 px Breite gibt es kein horizontales Scrollen; Spalten stapeln sich auf dem Smartphone.", "source": "HTML/CSS, GEN-01", "tests": ["A-04", "A-05", "M-04"] },
+    { "id": "L-03", "title": "Navigation und Orientierung", "text": "Alle internen Links funktionieren, der Skip-Link ist das erste Fokusziel, das mobile Menü meldet seinen Zustand. Der Weg zur Buchung ist von jeder Seite aus sichtbar.", "source": "GEN-02", "tests": ["A-06", "A-07", "A-08", "M-01"] },
+    { "id": "L-04", "title": "Räume aus JSON", "text": "Mindestens zwei Räume mit Beschreibung, Schwierigkeitsgrad und Bild werden per fetch() aus data/rooms.json geladen und dargestellt. Laden und Fehler sind sichtbar.", "source": "REST/JSON, USE-01", "tests": ["A-09", "A-10", "A-11", "A-12", "A-13"] },
+    { "id": "L-05", "title": "Live-Daten über REST-APIs", "text": "Wetter (Open-Meteo) und Feiertage (Nager.Date) werden live per fetch() geladen, aber erst nach Zustimmung. Ohne Zustimmung gibt es keine Anfrage an fremde Server.", "source": "REST/JSON, GEN-07", "tests": ["A-14", "A-15", "A-16"] },
+    { "id": "L-06", "title": "Slot buchen", "text": "Besucher wählen Raum, Datum und eine freie Startzeit und legen eine Reservierung an.", "source": "Interaktion und DOM, USE-02", "tests": ["A-17", "A-26", "M-02"] },
+    { "id": "L-07", "title": "Belegung berücksichtigen", "text": "Belegte, gesperrte und vergangene Startzeiten werden nicht als frei angeboten. Ein Slot gehört immer zum gewählten Raum. Doppelbuchung ist nicht möglich.", "source": "USE-03", "tests": ["A-18", "A-19", "A-20", "A-21", "A-26"] },
+    { "id": "L-08", "title": "Formulare und Validierung", "text": "Pflichtfelder, ungültige E-Mail, Telefon und Gruppengröße außerhalb der Raumgrenzen werden mit konkreter Meldung am Feld abgefangen.", "source": "GEN-05", "tests": ["A-22", "A-23", "A-24", "M-03"] },
+    { "id": "L-09", "title": "Bestätigung", "text": "Nach Abschluss erscheint eine Bestätigung mit Buchungsnummer, Raum, Tag, Uhrzeit, Personen und Preis. Die Reservierung ist unter Meine Reservierungen sichtbar und stornierbar.", "source": "USE-04", "tests": ["A-25", "A-26", "M-02"] },
+    { "id": "L-10", "title": "Barrierefreiheit", "text": "Alle Bilder haben alt, alle Felder ein Label, alle Bedienelemente einen Namen. Die ganze Buchung geht nur mit Tastatur, der Fokus ist sichtbar.", "source": "GEN-03, GEN-04", "tests": ["A-27", "A-28", "A-29", "M-01", "M-05"] },
+    { "id": "L-11", "title": "Impressum, Datenschutz, keine Cookies", "text": "Impressum und Datenschutzerklärung sind von jeder Seite erreichbar. Die Seite setzt keine Cookies.", "source": "GEN-06, GEN-07", "tests": ["A-30", "A-31"] },
+    { "id": "L-12", "title": "Technische Qualität", "text": "HTTPS auf der Subdomain, eigene 404-Seite, keine JavaScript-Fehler, kein Bild über 300 KB.", "source": "GEN-08, GEN-09, GEN-10", "tests": ["A-32", "A-33", "A-34", "A-35", "M-06"] },
+    { "id": "L-13", "title": "Git und Deployment", "text": "Die Entwicklung ist in Git nachvollziehbar, der finale Stand ist mit einem Tag gekennzeichnet und auf fedor.it-tools.me veröffentlicht.", "source": "Git, Deployment", "tests": ["A-36", "M-07"] }
+  ]
+}

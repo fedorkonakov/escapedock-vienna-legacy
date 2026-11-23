@@ -1,0 +1,55 @@
+{
+  "tests": [
+    {
+      "id": "M-01", "req": "L-10", "cat": "Tastatur", "title": "Buchung nur mit der Tastatur",
+      "pre": "Startseite, Maus nicht benutzen",
+      "steps": "Tab zum Skip-Link, Enter. Tab durch die Navigation zu Raum buchen. Raum mit Pfeiltasten wählen, Weiter. Im Kalender mit Pfeiltasten einen Tag, Enter. Startzeit mit Pfeiltasten. Formular ausfüllen, Leertaste für die Checkbox, Enter auf Prüfen und Reservieren. Escape im mobilen Menü.",
+      "expected": "Jedes Element erreichbar, Fokus immer sichtbar, Reihenfolge logisch, keine Tastaturfalle, Reservierung möglich",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    },
+    {
+      "id": "M-02", "req": "L-06", "cat": "Ende-zu-Ende", "title": "Buchung und Storno im zweiten Browser",
+      "pre": "Zweiter Browser (Firefox) und Chrome bzw. Edge",
+      "steps": "In beiden Browsern: Raum, Tag, freie Startzeit wählen, Daten eingeben, reservieren. Unter Meine Reservierungen stornieren. Denselben Slot erneut aufrufen.",
+      "expected": "Bestätigung mit Buchungsnummer in beiden Browsern, nach Storno ist der Slot wieder frei",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    },
+    {
+      "id": "M-03", "req": "L-08", "cat": "Formular", "title": "Unvollständige Reservierung",
+      "pre": "Buchung bis Schritt 3, Raum Blackout, 25.11.2026 19:00",
+      "steps": "Name leer lassen, E-Mail \"kein-at-zeichen\" eingeben, Checkbox nicht setzen, auf Angaben prüfen klicken.",
+      "expected": "Kein Weiterkommen, drei konkrete Meldungen an den Feldern, Fokus springt ins erste fehlerhafte Feld",
+      "actual": "Kein Weiterkommen. Meldungen an Name, E-Mail (mit Beispiel name@domain.at) und Datenschutz-Checkbox. Fokus im Feld Name.",
+      "status": "PASS",
+      "evidence": [{ "label": "Screenshot M-03", "href": "evidence/m-03-validierung.webp" }, { "label": "Chromium 156 (Claude-Browser), 1440 x 900, 23.11.2026 19:59" }]
+    },
+    {
+      "id": "M-04", "req": "L-02", "cat": "Responsive", "title": "Darstellung bei 375, 768 und 1440 px",
+      "pre": "Responsive-Ansicht im Browser",
+      "steps": "Startseite, Räume, Buchung bei 375 x 812, 768 x 1024 und 1440 x 900 durchscrollen.",
+      "expected": "Keine Überlappung, keine abgeschnittenen Texte, Buttons mindestens 44 px hoch, Menü auf dem Smartphone bedienbar",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    },
+    {
+      "id": "M-05", "req": "L-10", "cat": "Screenreader", "title": "Accessibility-Baum der Buchung",
+      "pre": "Buchungsseite, Accessibility-Baum des Browsers",
+      "steps": "Baum für Schritt 1 und 2 lesen: Namen und Rollen von Raum-Auswahl, Kalendertagen, Startzeiten und Statusmeldungen prüfen.",
+      "expected": "Räume als Radiogruppe, Tage mit vollem Datum und freien Terminen, belegte Startzeiten als deaktiviert mit Text belegt",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    },
+    {
+      "id": "M-06", "req": "L-12", "cat": "Technik", "title": "Console und Network ohne Fehler",
+      "pre": "DevTools geöffnet, Cache deaktiviert",
+      "steps": "Alle Seiten laden, Console auf Fehler und Network auf Status 4xx/5xx prüfen.",
+      "expected": "Keine Fehler in der Console, kein fehlgeschlagener Request",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    },
+    {
+      "id": "M-07", "req": "L-13", "cat": "Deployment", "title": "Live auf fedor.it-tools.me",
+      "pre": "Upload per SFTP abgeschlossen",
+      "steps": "https://fedor.it-tools.me/ öffnen, alle Seiten aufrufen, Footer-Version mit git log vergleichen, Softwaretest live ausführen.",
+      "expected": "HTTPS ohne Warnung, Footer zeigt den getaggten Commit, A-32 und A-36 PASS",
+      "actual": "Noch nicht durchgeführt", "status": "offen", "evidence": []
+    }
+  ]
+}
