@@ -176,6 +176,18 @@ function renderCalendar() {
     cells.push(btn);
   }
   calGrid.replaceChildren(...cells);
+  rovingFocus();
+}
+
+/*
+  Roving tabindex (F-09): Der Kalender ist nur ein Tab-Stopp. Fokussierbar ist der gewählte Tag,
+  sonst der erste freie. Pfeiltasten, Pos1 und Ende wandern zwischen den freien Tagen.
+*/
+function rovingFocus(target) {
+  const enabled = $$('[data-date]:not([disabled])', calGrid);
+  const active = target || enabled.find((b) => b.getAttribute('aria-pressed') === 'true') || enabled[0];
+  $$('[data-date]', calGrid).forEach((b) => { b.tabIndex = b === active ? 0 : -1; });
+  return active;
 }
 $('[data-cal-prev]', form).addEventListener('click', () => { state.month = shiftMonth(state.month, -1); renderCalendar(); });
 $('[data-cal-next]', form).addEventListener('click', () => { state.month = shiftMonth(state.month, 1); renderCalendar(); });
@@ -184,16 +196,23 @@ calGrid.addEventListener('click', (e) => {
   if (!btn || btn.disabled) return;
   selectDate(btn.dataset.date);
 });
-/* Pfeiltasten im Kalender */
+/* Pfeiltasten im Kalender: springen über gesperrte Tage zum nächsten freien in derselben Richtung */
 calGrid.addEventListener('keydown', (e) => {
   const map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-  if (!(e.key in map)) return;
   const btn = e.target.closest('[data-date]');
   if (!btn) return;
+  const all = $$('[data-date]', calGrid);
+  const enabled = all.filter((b) => !b.disabled);
+  let next = null;
+  if (e.key === 'Home') next = enabled[0];
+  else if (e.key === 'End') next = enabled.at(-1);
+  else if (e.key in map) {
+    let i = all.indexOf(btn) + map[e.key];
+    while (i >= 0 && i < all.length && all[i].disabled) i += map[e.key];
+    next = all[i] || null;
+  } else return;
   e.preventDefault();
-  const buttons = $$('[data-date]', calGrid);
-  const idx = buttons.indexOf(btn) + map[e.key];
-  buttons[Math.max(0, Math.min(buttons.length - 1, idx))]?.focus();
+  if (next) { rovingFocus(next); next.focus(); }
 });
 
 function selectDate(iso) {
@@ -201,6 +220,7 @@ function selectDate(iso) {
   if (state.time && slotStatus(ctx(), state.room, iso, state.time).state !== 'free') state.time = null;
   showErrors({}, ['date']);
   $$('[data-date]', calGrid).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === iso)));
+  rovingFocus();
   renderSlots();
   updateSummary();
   persist();
