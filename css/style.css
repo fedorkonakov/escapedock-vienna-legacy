@@ -204,6 +204,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 h1, h2, .display {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   text-transform: uppercase;
   letter-spacing: 0.005em;
   line-height: 0.9;
