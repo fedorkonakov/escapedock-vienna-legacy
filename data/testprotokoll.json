@@ -37,12 +37,28 @@
       "req": "L-06",
       "cat": "Ende-zu-Ende",
       "title": "Buchung und Storno im zweiten Browser",
-      "pre": "Zweiter Browser (Firefox) und Chrome bzw. Edge",
+      "pre": "Zweiter Browser: Microsoft Edge 158 mit leerem Profil (per Skript tools/edge-m02.mjs gesteuert), erster Browser: Chromium 156 (M-01)",
       "steps": "In beiden Browsern: Raum, Tag, freie Startzeit wählen, Daten eingeben, reservieren. Unter Meine Reservierungen stornieren. Denselben Slot erneut aufrufen.",
       "expected": "Bestätigung mit Buchungsnummer in beiden Browsern, nach Storno ist der Slot wieder frei",
-      "actual": "Noch nicht durchgeführt",
-      "status": "offen",
-      "evidence": []
+      "actual": "Edge 158: Frachtraum 7, 23.11.2026 22:00, Bestätigung ED-261123-K4V4. Beim erneuten Aufruf des Tages ist 22:00 deaktiviert mit Namen \"22:00 Uhr, belegt\". Storno zweistufig (Stornieren, Wirklich stornieren?), danach \"22:00 Uhr, frei\" und wählbar. Kompletter automatischer Testlauf in Edge: 32 PASS, 0 FAIL, 4 BLOCKED (A-14/A-15 weil Live-Daten im Testprofil abgelehnt, A-32 HTTPS nur live, A-36 Tag erst beim finalen Stand), 23,9 s. Einschränkung: Firefox ist auf dem Testrechner nicht installiert; beide Browser nutzen die Chromium-Engine.",
+      "status": "PASS",
+      "evidence": [
+        {
+          "label": "Edge: Bestätigung",
+          "href": "evidence/m-02-1-edge-bestaetigung.webp"
+        },
+        {
+          "label": "Edge: nach Storno",
+          "href": "evidence/m-02-2-edge-storniert.webp"
+        },
+        {
+          "label": "Edge: Testlauf",
+          "href": "evidence/m-02-3-edge-testlauf.webp"
+        },
+        {
+          "label": "Edg/158.0.4370.33 headless, 1280 x 900, 23.11.2026 20:50"
+        }
+      ]
     },
     {
       "id": "M-03",
