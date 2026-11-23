@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /softwaretest.html
+Sitemap: https://fedor.it-tools.me/sitemap.xml

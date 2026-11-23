@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de-AT" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung | EscapeDock Vienna</title>
+  <meta name="description" content="Welche Daten die Website EscapeDock Vienna verarbeitet: keine Cookies, Reservierungen nur im eigenen Browser, Live-Daten von Open-Meteo und Nager.Date nur nach Zustimmung.">
+  <meta name="theme-color" content="#0a1214">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://fedor.it-tools.me/datenschutz.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="page-legal">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<!-- @header -->
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+        <rect x="18.5" y="7" width="3" height="27" fill="#f0a24b"/>
+        <rect class="door-l" x="7" y="7" width="11" height="27" fill="currentColor"/>
+        <rect class="door-r" x="22" y="7" width="11" height="27" fill="currentColor"/>
+        <rect x="7" y="34" width="26" height="1.5" fill="#f0a24b" opacity="0.6"/>
+      </svg>
+      <span class="brand-word"><span class="brand-name">EscapeDock</span><span class="brand-city">Vienna</span></span>
+      <span class="visually-hidden">, zur Startseite</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="raeume.html">Räume</a></li>
+        <li><a href="index.html#ablauf">Ablauf</a></li>
+        <li><a href="index.html#preise">Preise</a></li>
+        <li><a href="index.html#besuch">Anfahrt</a></li>
+        <li><a href="softwaretest.html">Softwaretest</a></li>
+        <li><a href="https://konakov.it-tools.me/" rel="noopener">Gutscheine<span class="ext-icon" aria-hidden="true">↗</span><span class="visually-hidden"> (WordPress-Shop)</span></a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="buchen.html">Raum buchen</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="buchen.html">Raum buchen</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span><span class="menu-label">Menü</span>
+    </button>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="legal">
+  <div class="wrap prose">
+    <p class="kicker">Rechtliches</p>
+    <h1>Datenschutzerklärung</h1>
+    <p>Diese Website ist ein Studienprojekt (siehe <a href="impressum.html">Impressum</a>). Sie ist so gebaut, dass möglichst wenig Daten anfallen. Verantwortlich im Sinne der DSGVO ist Fedor Konakov, erreichbar über die im Impressum genannte Projektadresse.</p>
+
+    <h2>Kurz gesagt</h2>
+    <ul>
+      <li>Die Website setzt keine Cookies und verwendet kein Tracking und keine Analyse-Tools.</li>
+      <li>Schriften und Bilder kommen vom eigenen Server. Es werden keine Google Fonts oder CDNs geladen.</li>
+      <li>Reservierungen dieser Demo bleiben in eurem Browser und werden an niemanden übertragen.</li>
+      <li>Wetter und Feiertage werden nur nach eurer Zustimmung von zwei externen Diensten geladen.</li>
+    </ul>
+
+    <h2>Server-Logfiles</h2>
+    <p>Beim Aufruf speichert der Webhoster technisch bedingt die IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei, den Statuscode und die Browserkennung. Das dient dem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden vom Hoster nach dessen Fristen gelöscht.</p>
+
+    <h2>Reservierungsformular</h2>
+    <p>Name, E-Mail-Adresse, optional eine Telefonnummer, Raum, Termin und Gruppengröße werden nur im localStorage eures Browsers gespeichert, damit ihr die Reservierung unter Meine Reservierungen seht und stornieren könnt. Nichts davon wird an einen Server geschickt. Ihr könnt die Daten jederzeit löschen, indem ihr die Websitedaten für fedor.it-tools.me im Browser entfernt. Während des Ausfüllens liegt ein Entwurf im sessionStorage, der beim Schließen des Tabs verschwindet. Echte Buchungen laufen auf der WordPress-Seite des Projekts, dort gilt deren eigene Datenschutzerklärung.</p>
+
+    <h2>Live-Daten: Open-Meteo und Nager.Date</h2>
+    <p>Wenn ihr im Hinweisfenster "Live-Daten erlauben" wählt, ruft euer Browser zwei öffentliche Schnittstellen direkt auf:</p>
+    <ul>
+      <li>Open-Meteo (open-meteo.com, Schweiz) für das aktuelle Wetter in Wien.</li>
+      <li>Nager.Date (date.nager.at, Österreich) für die gesetzlichen Feiertage.</li>
+    </ul>
+    <p>Dabei erhalten diese Dienste eure IP-Adresse und die Browserkennung. Es werden keine weiteren Daten über euch übertragen. Rechtsgrundlage ist eure Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Eure Entscheidung speichern wir im localStorage unter <code>escapedock.consent.v1</code>. Ohne Zustimmung nutzt die Seite eine lokale Feiertagsliste und zeigt kein Wetter. Ändern könnt ihr die Entscheidung jederzeit über "Live-Daten einstellen" im Footer.</p>
+
+    <h2>Softwaretest</h2>
+    <p>Die Seite Softwaretest speichert das Ergebnis des letzten Testlaufs im localStorage eures Browsers. Der Ende-zu-Ende-Test legt dabei kurz eine Testreservierung an und stellt eure eigenen Reservierungen danach wieder her.</p>
+
+    <h2>Eure Rechte</h2>
+    <p>Ihr habt das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Beschwerden könnt ihr an die österreichische Datenschutzbehörde richten (dsb.gv.at).</p>
+  </div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="18.5" y="7" width="3" height="27" fill="#f0a24b"/>
+            <rect class="door-l" x="7" y="7" width="11" height="27" fill="currentColor"/>
+            <rect class="door-r" x="22" y="7" width="11" height="27" fill="currentColor"/>
+          </svg>
+          <span class="brand-word"><span class="brand-name">EscapeDock</span><span class="brand-city">Vienna</span></span>
+          <span class="visually-hidden">, zur Startseite</span>
+        </a>
+        <p>Vier Escape Rooms in einem Getreidespeicher von 1928 am Freudenauer Hafen.</p>
+      </div>
+      <div>
+        <h2>Besuch</h2>
+        <ul>
+          <li><a href="index.html#besuch">Freudenauer Hafenstraße, 1020 Wien</a></li>
+          <li><a href="index.html#besuch">Öffnungszeiten</a></li>
+          <li><a href="mailto:hallo@escapedock.example">hallo@escapedock.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Spielen</h2>
+        <ul>
+          <li><a href="raeume.html">Alle Räume</a></li>
+          <li><a href="buchen.html">Raum buchen</a></li>
+          <li><a href="buchen.html#meine">Meine Reservierungen</a></li>
+          <li><a href="https://konakov.it-tools.me/" rel="noopener">Gutscheine im Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="softwaretest.html">Softwaretest</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><button class="consent-settings" type="button" data-consent-open>Live-Daten einstellen</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>EscapeDock Vienna ist ein fiktives Unternehmen. Studienprojekt Webentwicklung und E-Commerce, HWG Wien, WS 2026/27.</p>
+      <p>Bilder für dieses Projekt mit KI erzeugt.</p>
+      <p class="mono" data-version>Legacy-Version 1.0</p>
+    </div>
+  </div>
+</footer>
+<div class="consent" data-consent role="region" aria-labelledby="consent-title" hidden>
+  <h2 id="consent-title">Live-Daten laden?</h2>
+  <p>Diese Seite setzt keine Cookies. Für das Wetter in Wien und die österreichischen Feiertage fragt dein Browser zwei offene Schnittstellen ab: Open-Meteo und Nager.Date. Dabei sehen diese Dienste deine IP-Adresse. Ohne Zustimmung nutzen wir eine lokale Feiertagsliste und zeigen kein Wetter. Mehr dazu in der <a class="text-link" href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <div class="consent-actions">
+    <button class="btn btn-primary btn-sm" type="button" data-consent-choice="granted">Live-Daten erlauben</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-consent-choice="denied">Ohne Live-Daten</button>
+  </div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<!-- /@footer -->
+</body>
+</html>
