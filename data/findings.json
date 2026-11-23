@@ -47,6 +47,22 @@
       "cause": "aspect-ratio: 1 bei breiter Formularspalte.",
       "fix": "Feste Höhe mit clamp(46px, 4.6vw, 58px), mindestens 44 px Tippfläche bleiben.",
       "retest": "Kalender und Startzeiten passen gemeinsam auf einen Bildschirm bei 1440 x 900."
+    },
+    {
+      "id": "F-07", "title": "Buchungsseite springt von h1 direkt auf h3", "severity": "mittel", "status": "behoben",
+      "found": "Automatischer Test A-02, erster Testlauf", "date": "23.11.2026",
+      "observed": "A-02 FAIL: buchen.html: h1 → h3 (\"November 2026\"). Screenreader-Nutzer springen über die Überschriften und verlieren die Ebene der Schritte.",
+      "cause": "Die Schritt-Titel waren nur legend-Texte ohne Überschrift, die Kalender-Überschrift war h3.",
+      "fix": "Jeder Schritt-Titel ist jetzt ein h2 innerhalb der legend (erlaubt laut HTML-Spezifikation). Das dekorative Bild der Zusammenfassung ist aria-hidden. Commit 14b7ac5.",
+      "retest": "A-02 im zweiten Lauf PASS: Überschriftenfolge auf allen Seiten ohne Sprung."
+    },
+    {
+      "id": "F-08", "title": "Datenschutzseite bei 375 px breiter als der Bildschirm", "severity": "hoch", "status": "behoben",
+      "found": "Automatischer Test A-04, erster Testlauf", "date": "23.11.2026",
+      "observed": "A-04 FAIL: datenschutz.html: scrollWidth 385 px bei 375 px Breite. Die ganze Seite ließ sich seitlich verschieben.",
+      "cause": "Die Überschrift DATENSCHUTZERKLÄRUNG ist ein einziges langes Wort in Großbuchstaben und war breiter als die Spalte.",
+      "fix": "Überschriften trennen jetzt deutsche Wörter automatisch (hyphens: auto mit lang=\"de-AT\", overflow-wrap: break-word); die h1 der Rechtsseiten ist auf dem Smartphone kleiner. Commit 14b7ac5.",
+      "retest": "A-04 im zweiten Lauf PASS: alle sechs Seiten 356 px breit (375 px Rahmen abzüglich Scrollbalken)."
     }
   ]
 }
