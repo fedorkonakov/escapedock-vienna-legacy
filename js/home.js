@@ -11,8 +11,10 @@ import { readBookings } from './store.js';
 const hero = document.querySelector('[data-hero]');
 
 /* ---------- 1. Tor öffnen, dann Überschrift ---------- */
+let heroOpened = false;
 function openHero() {
-  if (!hero) return;
+  if (!hero || heroOpened) return;
+  heroOpened = true;
   hero.classList.add('is-open');
   const reveal = () => hero.querySelectorAll('[data-split], [data-reveal]').forEach((n) => n.classList.add('is-in'));
   if (reduceMotion) { reveal(); return; }
@@ -26,6 +28,7 @@ if (heroImg && !heroImg.complete) {
   setTimeout(openHero, 900); // spätestens jetzt, auch bei langsamer Verbindung
 } else {
   requestAnimationFrame(openHero);
+  setTimeout(openHero, 250); // falls requestAnimationFrame im Hintergrund-Tab pausiert
 }
 
 /* ---------- 2. Tiefe: Maus und Scroll bewegen die Ebenen unterschiedlich stark ---------- */

@@ -330,7 +330,7 @@ strong { font-weight: 650; color: var(--ink); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(10 18 20 / 0.82);
+  background: rgb(10 18 20 / 0.9);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   opacity: 0;
