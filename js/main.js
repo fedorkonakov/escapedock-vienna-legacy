@@ -5,6 +5,11 @@
 */
 import { getConsent, setConsent, fetchJSON } from './data.js';
 
+/* Fehlersammler: der Softwaretest (A-35) liest diese Liste aus */
+window.__edErrors = window.__edErrors || [];
+window.addEventListener('error', (e) => window.__edErrors.push(e.message || String(e.error)));
+window.addEventListener('unhandledrejection', (e) => window.__edErrors.push(String(e.reason?.message || e.reason)));
+
 export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Header ---------- */
