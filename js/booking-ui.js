@@ -90,13 +90,14 @@ form.addEventListener('click', (e) => {
 function renderRooms() {
   const host = $('[data-room-options]', form);
   host.replaceChildren(...rooms.map((room) => {
-    const input = el('input', { type: 'radio', name: 'room', value: room.id, 'aria-describedby': `ro-${room.id}-meta` });
+    // Name kommt explizit aus dem Raumnamen (F-13), Eckdaten als Beschreibung
+    const input = el('input', { type: 'radio', name: 'room', value: room.id, 'aria-label': room.name, 'aria-describedby': `ro-${room.id}-meta` });
     if (state.room === room.id) input.checked = true;
     return el('label', { class: 'room-option', 'data-spotlight': '' },
       input,
       el('span', { class: 'ro-media media', 'aria-hidden': 'true' }, picture(room.image, '', { sizes: '200px' })),
       el('span', { class: 'ro-body' },
-        el('span', { class: 'ro-name' }, room.name),
+        el('span', { class: 'ro-name', id: `ro-${room.id}-name` }, room.name),
         el('span', { class: 'ro-tag' }, room.tagline),
         el('span', { class: 'ro-meta', id: `ro-${room.id}-meta` }, meter(room.difficulty, room.difficultyLabel), el('span', { class: 'chip' }, `${room.minPlayers} bis ${room.maxPlayers} Personen`))),
       el('span', { class: 'ro-check', 'aria-hidden': 'true' }));
@@ -239,9 +240,11 @@ function renderSlots() {
   $('[data-slots-title]', form).textContent = `Startzeiten am ${formatDateDE(state.date, { weekday: 'long', day: 'numeric', month: 'long' })}`;
   host.replaceChildren(...times.map((time) => {
     const st = slotStatus(c, state.room, state.date, time);
-    const input = el('input', { type: 'radio', name: 'time', value: time, disabled: st.state !== 'free' });
+    // Uhrzeit und Zustand gehören in den Namen, damit "belegt" mit vorgelesen wird (F-13)
+    const stateText = st.state === 'blocked' ? `gesperrt, ${st.reason}` : LABEL[st.state];
+    const input = el('input', { type: 'radio', name: 'time', value: time, disabled: st.state !== 'free', 'aria-label': `${time} Uhr, ${stateText}` });
     if (state.time === time && st.state === 'free') input.checked = true;
-    return el('label', { class: `slot st-${st.state}`, title: st.reason || 'frei' },
+    return el('label', { class: `slot st-${st.state}` },
       input,
       el('span', { class: 'slot-time' }, time),
       el('span', { class: 'slot-state' }, st.state === 'blocked' ? `gesperrt: ${st.reason}` : LABEL[st.state]));

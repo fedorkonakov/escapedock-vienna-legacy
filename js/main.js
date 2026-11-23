@@ -10,6 +10,15 @@ window.__edErrors = window.__edErrors || [];
 window.addEventListener('error', (e) => window.__edErrors.push(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', (e) => window.__edErrors.push(String(e.reason?.message || e.reason)));
 
+/*
+  Seitenübergänge (View Transitions): Wird während eines Übergangs schon weiter navigiert,
+  (pagereveal fängt das Inline-Skript im head ab, weil es vor den Modulen feuert)
+  bricht der Browser ihn ab und lehnt dessen Promises ab. Ohne Handler erscheint das als
+  "Uncaught (in promise) InvalidStateError" in der Konsole (F-14). Abbruch ist hier gewollt.
+*/
+const quiet = (vt) => { if (!vt) return; for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p?.catch(() => {}); };
+window.addEventListener('pageswap', (e) => quiet(e.viewTransition));
+
 export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Header ---------- */
