@@ -10,7 +10,8 @@
 
 param(
   [string]$RemoteDir = "",
-  [switch]$List
+  [switch]$List,
+  [switch]$Diag
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,7 +35,32 @@ if ($List) {
   & $winscp /ini=nul /command $open "ls" "exit"
   exit $LASTEXITCODE
 }
-if (-not $RemoteDir) { throw "Bitte -RemoteDir angeben, z. B. -RemoteDir '/fedor'. Ordner mit -List ansehen." }
+if (-not $RemoteDir) { throw "Bitte -RemoteDir angeben, z. B. -RemoteDir '/home/www/web/student/fedor'. Ordner mit -List ansehen." }
+
+# Diagnose: legt im eigenen Ordner eine kleine Testdatei auf drei Arten an und loescht sie wieder.
+if ($Diag) {
+  $probeDir = Join-Path $env:TEMP "edprobe"
+  New-Item -ItemType Directory -Force $probeDir | Out-Null
+  $probe = Join-Path $probeDir "edtest.txt"
+  Set-Content -Path $probe -Value "EscapeDock Upload-Test" -Encoding ascii
+  & $winscp /ini=nul /command $open `
+    "option batch continue" `
+    "cd $RemoteDir" `
+    "pwd" `
+    "ls" `
+    "echo ===_A:_Datei_wie_beim_Upload" `
+    "put $probe ./edtest-a.txt" `
+    "echo ===_B:_ohne_Zeitstempel_und_Rechte" `
+    "put -nopreservetime -nopermissions -resumesupport=off $probe ./edtest-b.txt" `
+    "echo ===_C:_Ordner_anlegen" `
+    "mkdir edtest-c" `
+    "ls" `
+    "rm edtest-a.txt" `
+    "rm edtest-b.txt" `
+    "rmdir edtest-c" `
+    "exit"
+  exit $LASTEXITCODE
+}
 
 # 1. Versionsdatei aus Git erzeugen
 Push-Location $legacy
