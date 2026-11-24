@@ -17,6 +17,10 @@ $legacy = Split-Path -Parent $PSScriptRoot
 $stage = Join-Path (Split-Path -Parent $legacy) "deploy\legacy"
 $hostName = $env:ED_SFTP_HOST   # Server aus der Zugangsuebersicht der LV
 $user = $env:ED_SFTP_USER       # Benutzer aus der Zugangsuebersicht der LV
+# Server-Schluessel (ssh-ed25519, SHA256), am 24.11.2026 mit ssh-keyscan gegengeprueft.
+# Nur der Hash, ohne Leerzeichen: Windows PowerShell 5.1 reicht Anfuehrungszeichen im Argument nicht an WinSCP weiter.
+$hostKey = "1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q"
+$open = "open sftp://$user@$hostName/ -hostkey=$hostKey"
 
 $winscp = @(
   "$env:ProgramFiles\WinSCP\WinSCP.com",
@@ -26,7 +30,7 @@ $winscp = @(
 if (-not $winscp) { throw "WinSCP.com nicht gefunden. Installation: winget install WinSCP.WinSCP" }
 
 if ($List) {
-  & $winscp /ini=nul /command "open sftp://$user@$hostName/" "ls" "exit"
+  & $winscp /ini=nul /command $open "ls" "exit"
   exit $LASTEXITCODE
 }
 if (-not $RemoteDir) { throw "Bitte -RemoteDir angeben, z. B. -RemoteDir '/fedor'. Ordner mit -List ansehen." }
@@ -45,7 +49,7 @@ Write-Host "Bereit zum Upload: $stage"
 
 # 3. Hochladen (ändert nur Dateien, löscht auf dem Server nichts)
 & $winscp /ini=nul /command `
-  "open sftp://$user@$hostName/" `
+  $open `
   "cd `"$RemoteDir`"" `
   "synchronize remote -criteria=size,time `"$stage`" `"$RemoteDir`"" `
   "exit"
