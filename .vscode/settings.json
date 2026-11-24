@@ -1,0 +1,11 @@
+{
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.root": "/",
+  "liveServer.settings.ignoreFiles": ["_dev/**", ".git/**", "evidence/**"],
+  "editor.formatOnSave": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.eol": "\n",
+  "files.associations": { "*.mjs": "javascript" },
+  "html.format.wrapLineLength": 0,
+  "search.exclude": { "img/**": true, "fonts/**": true }
+}
