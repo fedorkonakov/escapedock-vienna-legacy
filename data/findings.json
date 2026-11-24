@@ -10,7 +10,7 @@
       "observed": "Die vierzeilige h1 war bei 1440 x 900 über 550 px hoch; Buchen-Button und Live-Zeile lagen unter dem Falz.",
       "cause": "Schriftgröße nur an der Breite (vw) ausgerichtet, nicht an der Höhe des Fensters.",
       "fix": "Größe mit clamp(3rem, min(1rem + 5.6vw, 12.5svh), 7.6rem) auch an die Höhe gebunden, Zeilen auf drei reduziert.",
-      "retest": "Bei 1440 x 900 sind Überschrift, Text, beide Buttons und die Live-Zeile im ersten Bildschirm. Enthalten in Commit c1b10eb."
+      "retest": "Bei 1440 x 900 sind Überschrift, Text, beide Buttons und die Live-Zeile im ersten Bildschirm. Enthalten in Commit 45bd861."
     },
     {
       "id": "F-02",
@@ -22,7 +22,7 @@
       "observed": "\"Vier Räume\" und \"Gebaut für Getreide\" wurden als RAUME und FUR angezeigt.",
       "cause": "Die Zeilen-Animation blendet über overflow: hidden ein; bei line-height 0.9 lagen die Punkte über Ä und Ü außerhalb der Zeilenbox.",
       "fix": "Zeilenbox oben um 0.16em erweitert und mit negativem Margin ausgeglichen, Layout bleibt gleich.",
-      "retest": "RÄUME und FÜR vollständig sichtbar. Enthalten in Commit 449d44c."
+      "retest": "RÄUME und FÜR vollständig sichtbar. Enthalten in Commit a2fde4f."
     },
     {
       "id": "F-03",
@@ -34,7 +34,7 @@
       "observed": "\"14:00 bis 23:30\" stand in zwei Zeilen, die Tabelle wirkte unruhig.",
       "cause": "Schmale dritte Spalte, Zeitangabe ohne white-space: nowrap.",
       "fix": "Zeitspalte mit nowrap und kleinerer Monospace-Schrift.",
-      "retest": "Alle Zeilen einzeilig bei 1440 und 1024 px. Enthalten in Commit c1b10eb."
+      "retest": "Alle Zeilen einzeilig bei 1440 und 1024 px. Enthalten in Commit 45bd861."
     },
     {
       "id": "F-04",
@@ -81,7 +81,7 @@
       "date": "23.11.2026",
       "observed": "A-02 FAIL: buchen.html: h1 → h3 (\"November 2026\"). Screenreader-Nutzer springen über die Überschriften und verlieren die Ebene der Schritte.",
       "cause": "Die Schritt-Titel waren nur legend-Texte ohne Überschrift, die Kalender-Überschrift war h3.",
-      "fix": "Jeder Schritt-Titel ist jetzt ein h2 innerhalb der legend (erlaubt laut HTML-Spezifikation). Das dekorative Bild der Zusammenfassung ist aria-hidden. Commit 14b7ac5.",
+      "fix": "Jeder Schritt-Titel ist jetzt ein h2 innerhalb der legend (erlaubt laut HTML-Spezifikation). Das dekorative Bild der Zusammenfassung ist aria-hidden. Commit 591e2db.",
       "retest": "A-02 im zweiten Lauf PASS: Überschriftenfolge auf allen Seiten ohne Sprung."
     },
     {
@@ -93,7 +93,7 @@
       "date": "23.11.2026",
       "observed": "A-04 FAIL: datenschutz.html: scrollWidth 385 px bei 375 px Breite. Die ganze Seite ließ sich seitlich verschieben.",
       "cause": "Die Überschrift DATENSCHUTZERKLÄRUNG ist ein einziges langes Wort in Großbuchstaben und war breiter als die Spalte.",
-      "fix": "Überschriften trennen jetzt deutsche Wörter automatisch (hyphens: auto mit lang=\"de-AT\", overflow-wrap: break-word); die h1 der Rechtsseiten ist auf dem Smartphone kleiner. Commit 14b7ac5.",
+      "fix": "Überschriften trennen jetzt deutsche Wörter automatisch (hyphens: auto mit lang=\"de-AT\", overflow-wrap: break-word); die h1 der Rechtsseiten ist auf dem Smartphone kleiner. Commit 591e2db.",
       "retest": "A-04 im zweiten Lauf PASS: alle sechs Seiten 356 px breit (375 px Rahmen abzüglich Scrollbalken)."
     },
     {
@@ -105,7 +105,7 @@
       "date": "23.11.2026",
       "observed": "Jeder Kalendertag war ein eigener Tab-Stopp. Wer nur mit Tastatur bucht, musste durch alle Tage des Monats tabben, um zu den Startzeiten zu kommen.",
       "cause": "Alle Tage waren normale Buttons mit tabindex 0.",
-      "fix": "Roving tabindex: nur der gewählte oder erste freie Tag ist per Tab erreichbar, Pfeiltasten, Pos1 und Ende wandern zwischen freien Tagen und überspringen gesperrte. Commit aac0a43.",
+      "fix": "Roving tabindex: nur der gewählte oder erste freie Tag ist per Tab erreichbar, Pfeiltasten, Pos1 und Ende wandern zwischen freien Tagen und überspringen gesperrte. Commit b6a85dd.",
       "retest": "M-01 wiederholt: vom Monatsknopf ein Tab in den Kalender, zwei Pfeiltasten, Enter, ein Tab zu den Startzeiten."
     },
     {
@@ -117,7 +117,7 @@
       "date": "23.11.2026",
       "observed": "Nach dem Scrollen zeigte das geöffnete Menü nur die ersten Punkte, darunter schien die Seite durch. Preise, Anfahrt, Softwaretest und Gutscheine waren nicht erreichbar.",
       "cause": "Der Header bekommt beim Scrollen backdrop-filter. Ein Element mit backdrop-filter wird zum Bezugsrahmen für position: fixed seiner Kinder, das Menü war dadurch nur so hoch wie der Header.",
-      "fix": "Hintergrund und Unschärfe liegen jetzt auf ::before des Headers, das Menü-Overlay ist vollflächig und deckend. Commit fc1c984.",
+      "fix": "Hintergrund und Unschärfe liegen jetzt auf ::before des Headers, das Menü-Overlay ist vollflächig und deckend. Commit 8dcea95.",
       "retest": "Menü bei 375 px oben und nach dem Scrollen: alle sechs Punkte und der Buchen-Button sichtbar, Screenshot m-04-2."
     },
     {
@@ -129,7 +129,7 @@
       "date": "23.11.2026",
       "observed": "Überschrift und Einleitung standen auch bei 375 px nebeneinander; die Einleitung brach nach jedem zweiten Wort um.",
       "cause": "Das zweispaltige Raster .section-head.split hatte keine Regel für schmale Bildschirme. A-04 erkennt das nicht, weil nichts übersteht.",
-      "fix": "Unter 860 px stehen Überschrift und Text untereinander. Commit fc1c984.",
+      "fix": "Unter 860 px stehen Überschrift und Text untereinander. Commit 8dcea95.",
       "retest": "Räume, Preise auf der Startseite bei 375 und 768 px einspaltig, Screenshot m-04-4."
     },
     {
@@ -141,7 +141,7 @@
       "date": "23.11.2026",
       "observed": "Nach 3 Sekunden war der Hero noch schwarz mit der Lichtkante der geschlossenen Tür; der Inhalt erschien erst später.",
       "cause": "War das Hero-Bild schon im Cache, wurde das Öffnen nur per requestAnimationFrame ausgelöst. Browser pausieren das in Hintergrund-Tabs.",
-      "fix": "Zusätzlicher Timer als Rückfall, das Öffnen läuft nur einmal. Tor öffnet außerdem schneller (900 ms statt 1400 ms Wartezeit). Commit 8540ce6.",
+      "fix": "Zusätzlicher Timer als Rückfall, das Öffnen läuft nur einmal. Tor öffnet außerdem schneller (900 ms statt 1400 ms Wartezeit). Commit 4e97a67.",
       "retest": "Seite im Hintergrund geladen und nach 3 Sekunden angesehen: Hero offen, Überschrift sichtbar, Screenshot m-04-5."
     },
     {
@@ -153,7 +153,7 @@
       "date": "23.11.2026",
       "observed": "Im Accessibility-Baum hießen die Optionen nur \"blackout\" oder \"14:30\". Dass 14:30 wegen Wartung gesperrt ist, stand nicht im Namen der Option, nur daneben. Die Datenschutz-Checkbox hieß \"on\".",
       "cause": "Die Namen sollten aus den umschließenden label-Elementen kommen; das Testwerkzeug und manche Screenreader nehmen bei Radio-Buttons aber den value.",
-      "fix": "Räume bekommen aria-label mit dem Raumnamen, Startzeiten aria-label mit Uhrzeit und Zustand (\"14:30 Uhr, gesperrt, Wartung der Wassertechnik\"), die Checkbox aria-labelledby auf ihren Text. Das title-Attribut an den Startzeiten ist entfernt. Commit 39bcba5.",
+      "fix": "Räume bekommen aria-label mit dem Raumnamen, Startzeiten aria-label mit Uhrzeit und Zustand (\"14:30 Uhr, gesperrt, Wartung der Wassertechnik\"), die Checkbox aria-labelledby auf ihren Text. Das title-Attribut an den Startzeiten ist entfernt. Commit 63b4920.",
       "retest": "M-05 wiederholt: Optionen heißen \"Die Schleuse\", \"16:00 Uhr, frei\", \"14:30 Uhr, gesperrt, Wartung der Wassertechnik\"."
     },
     {
@@ -165,7 +165,7 @@
       "date": "23.11.2026",
       "observed": "Drei Mal \"Uncaught (in promise) InvalidStateError: Transition was aborted because of invalid state\" nach schnellen Klicks zwischen Seiten.",
       "cause": "Der Browser bricht einen laufenden Seitenübergang (View Transitions API) ab, wenn schon die nächste Seite geladen wird, und lehnt dessen Promises ab. Niemand hat die Ablehnung behandelt.",
-      "fix": "Inline-Skript im head jeder Seite fängt pagereveal ab, main.js fängt pageswap ab; die Promises ready, finished und updateCallbackDone bekommen einen leeren catch, weil der Abbruch gewollt ist. Commit 39bcba5.",
+      "fix": "Inline-Skript im head jeder Seite fängt pagereveal ab, main.js fängt pageswap ab; die Promises ready, finished und updateCallbackDone bekommen einen leeren catch, weil der Abbruch gewollt ist. Commit 63b4920.",
       "retest": "M-06 in frischem Tab: Startseite, Räume, nach 0,3 s weiter zu Buchen, Impressum, Datenschutz, Räume. Keine Console-Meldung."
     }
   ]
