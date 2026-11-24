@@ -39,11 +39,11 @@
         <li><a href="index.html#ablauf">Ablauf</a></li>
         <li><a href="index.html#preise">Preise</a></li>
         <li><a href="index.html#besuch">Anfahrt</a></li>
-        <li><a href="softwaretest.html" aria-current="page">Softwaretest</a></li>
-        <li><a href="https://konakov.it-tools.me/" rel="noopener">Gutscheine<span class="ext-icon" aria-hidden="true">↗</span><span class="visually-hidden"> (WordPress-Shop)</span></a></li>
         <li class="nav-cta"><a class="btn btn-primary" href="buchen.html">Raum buchen</a></li>
+        <li class="nav-cta"><a class="btn btn-test" href="softwaretest.html" aria-current="page">Softwaretest</a></li>
       </ul>
     </nav>
+    <a class="btn btn-test btn-sm header-test" href="softwaretest.html" aria-current="page"><span class="test-dot" aria-hidden="true"></span>Softwaretest</a>
     <a class="btn btn-primary btn-sm header-cta" href="buchen.html">Raum buchen</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="bars" aria-hidden="true"></span><span class="menu-label">Menü</span>
@@ -56,95 +56,99 @@
   <section class="page-hero qa-hero" aria-labelledby="page-title">
     <div class="wrap">
       <p class="kicker">Qualität</p>
-      <h1 id="page-title" class="lines" data-split data-reveal-split><span class="line"><span>Softwaretest</span></span></h1>
-      <p class="section-lead">Diese Seite prüft die Website gegen ihre eigenen Requirements. Die automatischen Tests laufen hier direkt im Browser und laden dafür jede Seite in einem unsichtbaren Rahmen. Was sich nicht automatisieren lässt, steht im manuellen Protokoll mit Evidenz. Gefundene Fehler und ihre Behebung sind unten dokumentiert.</p>
+      <h1 id="page-title">Softwaretest</h1>
+      <p class="section-lead">Diese Seite zeigt, ob die Website ihre Anforderungen erfüllt. Die automatischen Tests laufen beim Öffnen direkt in diesem Browser, die manuellen Tests sind mit Screenshots belegt.</p>
 
-      <div class="qa-board" aria-label="Ergebnis des letzten Testlaufs">
-        <div class="panel qa-stat total" data-stat="total"><span class="num">0</span><span class="lbl">Automatische Tests</span></div>
-        <div class="panel qa-stat pass" data-stat="pass"><span class="num">0</span><span class="lbl">Pass</span></div>
-        <div class="panel qa-stat fail" data-stat="fail"><span class="num">0</span><span class="lbl">Fail</span></div>
-        <div class="panel qa-stat blocked" data-stat="blocked"><span class="num">0</span><span class="lbl">Blocked</span></div>
+      <div class="panel qa-summary">
+        <div class="qa-score" aria-live="polite">
+          <span class="qa-score-num" data-score>0</span>
+          <span class="qa-score-text"><span data-score-of>von 36</span> <span data-score-label>automatischen Tests bestanden</span></span>
+        </div>
+        <div class="qa-bar" aria-hidden="true"><span class="pass" data-bar="pass"></span><span class="fail" data-bar="fail"></span><span class="blocked" data-bar="blocked"></span><span class="run" data-bar="run"></span></div>
+        <ul class="qa-legend">
+          <li><i class="sw pass" aria-hidden="true"></i><b data-n="pass">0</b> bestanden</li>
+          <li><i class="sw fail" aria-hidden="true"></i><b data-n="fail">0</b> fehlgeschlagen</li>
+          <li><i class="sw blocked" aria-hidden="true"></i><b data-n="blocked">0</b> nicht prüfbar, Grund steht beim Test</li>
+        </ul>
+        <div class="qa-controls">
+          <button class="btn btn-primary" type="button" data-run>Tests ausführen <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost" type="button" data-export>Testprotokoll als CSV</button>
+          <p class="status-line is-loading" data-run-status role="status"><span class="dot" aria-hidden="true"></span><span data-text>Testdaten werden geladen</span></p>
+        </div>
+        <p class="qa-meta" data-qa-meta></p>
       </div>
-      <div class="qa-progress" aria-hidden="true"><span data-progress></span></div>
-      <div class="qa-controls">
-        <button class="btn btn-primary" type="button" data-run>Tests ausführen <span class="arrow" aria-hidden="true">→</span></button>
-        <button class="btn btn-ghost" type="button" data-export>Testprotokoll als CSV</button>
-        <p class="status-line is-loading" data-run-status role="status"><span class="dot" aria-hidden="true"></span><span data-text>Testdaten werden geladen</span></p>
-      </div>
-      <p class="qa-meta" data-qa-meta></p>
     </div>
   </section>
 
-  <div class="wrap">
-    <nav class="qa-tabs" aria-label="Abschnitte des Softwaretests">
-      <a href="#requirements">Requirements</a>
-      <a href="#automatisch">Automatische Tests</a>
-      <a href="#manuell">Manuelle Tests</a>
-      <a href="#findings">Findings</a>
-      <a href="#methode">Methode</a>
-    </nav>
-  </div>
+  <section class="qa-section" id="ablauf" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title">So wurde getestet</h2>
+      <ol class="qa-flow">
+        <li><span class="qa-flow-n" data-flow="req">13</span><strong>Requirements prüfen</strong><span>Was muss die Website können?</span></li>
+        <li><span class="qa-flow-n" data-flow="cases">43</span><strong>Testfälle ausführen</strong><span data-flow-sub="cases">automatisch und von Hand</span></li>
+        <li><span class="qa-flow-n" data-flow="pass">0</span><strong>Ergebnisse sichtbar machen</strong><span data-flow-sub="pass">Testfälle bestanden</span></li>
+        <li><span class="qa-flow-n" data-flow="findings">0</span><strong>Findings dokumentieren</strong><span>Fehler mit Ursache festgehalten</span></li>
+        <li><span class="qa-flow-n" data-flow="fixed">0</span><strong>Verbesserungen umsetzen</strong><span>behoben, jeweils mit Git-Commit</span></li>
+      </ol>
+    </div>
+  </section>
 
   <section class="qa-section" id="requirements" aria-labelledby="req-title">
     <div class="wrap">
-      <h2 id="req-title">Requirements</h2>
-      <p class="section-lead">13 Anforderungen, abgeleitet aus dem Legacy-Projektauftrag und den gemeinsamen Qualitäts-Requirements GEN-01 bis GEN-10. Der Status ergibt sich aus den zugeordneten Tests.</p>
-      <div class="req-grid" data-reqs></div>
-    </div>
-  </section>
-
-  <section class="qa-section" id="automatisch" aria-labelledby="auto-title">
-    <div class="wrap">
-      <h2 id="auto-title">Automatische Tests</h2>
-      <p class="section-lead">Unit-Tests der Buchungslogik, Datentests der JSON-Dateien, API-Tests und Oberflächentests in echten Seitenansichten bei 375, 768 und 1280 px. Ein Test ist BLOCKED, wenn seine Vorbedingung hier nicht erfüllt ist, etwa HTTPS auf localhost.</p>
-      <div class="table-wrap">
-        <table class="qa-table">
-          <caption>Automatische Testfälle mit Ergebnis des letzten Laufs</caption>
-          <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Kategorie</th><th scope="col">Test und Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich, Evidenz</th><th scope="col">Status</th><th scope="col">Dauer</th></tr></thead>
-          <tbody data-tests></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="qa-section" id="manuell" aria-labelledby="manual-title">
-    <div class="wrap">
-      <h2 id="manual-title">Manuelle Tests</h2>
-      <p class="section-lead">Tastatur, Screenreader-Baum, zweiter Browser, echte Viewports und das Deployment lassen sich nicht sinnvoll im selben Browser automatisieren. Diese Tests wurden von Hand durchgeführt; jede Zeile nennt Browser, Ansicht und Zeitpunkt.</p>
-      <div class="table-wrap">
-        <table class="qa-table">
-          <caption>Manuelles Testprotokoll</caption>
-          <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Test, Vorbedingung</th><th scope="col">Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich</th><th scope="col">Status</th><th scope="col">Evidenz</th></tr></thead>
-          <tbody data-manual></tbody>
-        </table>
-      </div>
+      <h2 id="req-title">Requirements und Ergebnis</h2>
+      <p class="section-lead">Jede Zeile ist eine Anforderung an die Website. Ein Klick zeigt, mit welchen Tests sie geprüft wurde und was dabei herauskam.</p>
+      <div class="qa-list" data-reqs></div>
     </div>
   </section>
 
   <section class="qa-section" id="findings" aria-labelledby="findings-title">
     <div class="wrap">
-      <h2 id="findings-title">Findings und Verbesserungen</h2>
+      <h2 id="findings-title">Gefundene Fehler und Verbesserungen</h2>
       <p class="section-lead" data-findings-summary>Findings werden geladen.</p>
-      <div class="findings-list" data-findings></div>
+      <div class="qa-list" data-findings></div>
     </div>
   </section>
 
-  <section class="qa-section" id="methode" aria-labelledby="method-title">
-    <div class="wrap prose">
-      <h2 id="method-title">Methode</h2>
-      <p>Jedes Requirement ist so formuliert, dass PASS und FAIL eindeutig sind. Pro Requirement gibt es mindestens einen Test, beim Kernprozess Buchung zusätzlich Negativ-, Grenzwert- und Recovery-Tests.</p>
-      <h3>Teststufen</h3>
-      <ul>
-        <li>Unit-Tests: die Funktionen aus <code>js/booking-core.js</code>, die auch die Buchungsseite verwendet (Startzeiten, Belegung, Validierung, Buchungsnummer).</li>
-        <li>Datentests: Schema und Konsistenz von <code>rooms.json</code>, <code>schedule.json</code> und <code>prices.json</code>, Erreichbarkeit aller Bilder.</li>
-        <li>API-Tests: Antwortformat von Open-Meteo und Nager.Date sowie der Nachweis, dass ohne Zustimmung keine Anfrage an fremde Server geht.</li>
-        <li>Oberflächentests: jede Seite wird in einem unsichtbaren iframe geladen und dort geprüft (Semantik, Breite, Links, Labels, Fehlerfreiheit). Der Ende-zu-Ende-Test klickt eine Buchung durch und stellt eure eigenen Reservierungen danach wieder her.</li>
-        <li>Manuelle Tests: Tastatur, Accessibility-Baum, zweiter Browser, Smartphone-Ansicht und das Deployment.</li>
-      </ul>
-      <h3>Ablauf bei einem Fehler</h3>
-      <p>Requirement prüfen, Test ausführen, Ergebnis hier sichtbar machen, Finding mit Ursache dokumentieren, Verbesserung als eigenen Git-Commit umsetzen, Test erneut ausführen. Der Commit steht beim jeweiligen Finding.</p>
-      <h3>Selbst ausführen</h3>
-      <p>Oben auf "Tests ausführen" klicken. Der Lauf dauert etwa 30 Sekunden, das Ergebnis bleibt in diesem Browser gespeichert und lässt sich als CSV im Format der Testprotokoll-Vorlage exportieren.</p>
+  <section class="qa-section" id="nachweise" aria-labelledby="shots-title">
+    <div class="wrap">
+      <h2 id="shots-title">Nachweise aus den manuellen Tests</h2>
+      <p class="section-lead">Screenshots aus den Tests von Hand. Ein Klick öffnet das Bild in voller Größe.</p>
+      <div class="shots" data-shots></div>
+    </div>
+  </section>
+
+  <section class="qa-section" id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <h2 id="details-title">Alle Testfälle im Detail</h2>
+      <p class="section-lead">Die vollständigen Tabellen im Aufbau der Testprotokoll-Vorlage: Vorbedingung, Schritte, erwartetes und tatsächliches Ergebnis, Status, Evidenz.</p>
+      <details class="qa-more">
+        <summary><span>Automatische Testfälle</span><span class="muted" data-count-auto>36</span></summary>
+        <div class="table-wrap">
+          <table class="qa-table">
+            <caption>Automatische Testfälle mit Ergebnis des letzten Laufs</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Test und Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich</th><th scope="col">Status</th></tr></thead>
+            <tbody data-tests></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="qa-more">
+        <summary><span>Manuelle Testfälle</span><span class="muted" data-count-manual>7</span></summary>
+        <div class="table-wrap">
+          <table class="qa-table">
+            <caption>Manuelles Testprotokoll</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Req</th><th scope="col">Test und Schritte</th><th scope="col">Erwartet</th><th scope="col">Tatsächlich</th><th scope="col">Status</th></tr></thead>
+            <tbody data-manual></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="prose qa-method">
+        <h3>Methode</h3>
+        <ul>
+          <li>Automatisch: Die Buchungslogik wird direkt geprüft (Startzeiten, Belegung, Eingaben, Buchungsnummer). Jede Seite wird zusätzlich in einem unsichtbaren Rahmen geladen und dort wie von einem Menschen untersucht: Überschriften, Breite bei 375 und 768 px, Links, Bilder, Formularfelder, Fehler in der Konsole. Ein Test klickt eine ganze Buchung durch und stellt danach eure eigenen Reservierungen wieder her.</li>
+          <li>Von Hand: nur Tastatur, Accessibility-Baum, zweiter Browser, Smartphone-Ansicht, Konsole und das Deployment.</li>
+          <li>Bei einem Fehler: Finding mit Ursache aufschreiben, Verbesserung als eigenen Git-Commit umsetzen, Test wiederholen.</li>
+        </ul>
+      </div>
     </div>
   </section>
   <div class="qa-frames" data-qa-frames aria-hidden="true"></div>
@@ -196,7 +200,6 @@
     </div>
     <div class="footer-bottom">
       <p>EscapeDock Vienna ist ein fiktives Unternehmen. Studienprojekt Webentwicklung und E-Commerce, HWG Wien, WS 2026/27.</p>
-      <p>Bilder für dieses Projekt mit KI erzeugt.</p>
       <p class="mono" data-version>Legacy-Version 1.0</p>
     </div>
   </div>

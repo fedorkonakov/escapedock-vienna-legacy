@@ -619,7 +619,11 @@ export const TESTS = [
       const res = await fetch('diese-seite-gibt-es-nicht.html', { cache: 'no-store' });
       const html = await res.text();
       assert(res.status === 404, `Status ${res.status}`);
-      assert(html.includes('EscapeDock') && html.includes('index.html'), 'Standard-Fehlerseite des Servers statt eigener Seite');
+      const own = html.includes('EscapeDock') && html.includes('index.html');
+      // Die eigene 404-Seite kommt über .htaccess (Apache). Lokale Entwicklungsserver wie
+      // VS Code Live Server liefern ihre eigene Fehlerseite: dort nicht prüfbar statt FAIL.
+      if (!own && location.hostname !== 'fedor.it-tools.me') throw new Blocked(`Lokaler Server ${location.host} liefert seine eigene 404-Seite; die Weiterleitung auf 404.html steht in .htaccess und gilt auf fedor.it-tools.me`);
+      assert(own, 'Standard-Fehlerseite des Servers statt eigener Seite');
       return 'Status 404, eigene Seite mit Weg zurück';
     }
   },
