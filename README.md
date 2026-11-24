@@ -1,7 +1,4 @@
-# EscapeDock Vienna, Legacy-Website
 
-Klassische Website mit HTML, CSS und JavaScript ohne Framework und ohne Build-Schritt.
-Studienprojekt Webentwicklung und E-Commerce, HWG Wien, WS 2026/27. Live: https://fedor.it-tools.me/
 
 ## Aufbau
 
