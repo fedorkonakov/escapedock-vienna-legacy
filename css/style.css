@@ -683,3 +683,24 @@ strong { font-weight: 650; color: var(--ink); }
   transition: transform 0.5s var(--ease-out);
 }
 .toast.is-visible { transform: translateY(0); }
+
+/* Roter Softwaretest-Button: getrennt von der Navigation, damit die Prüfung sofort auffindbar ist */
+.btn-test {
+  --btn-bg: #c8372d;
+  --btn-ink: #fff;
+  --btn-line: #c8372d;
+  box-shadow: 0 10px 30px -14px rgb(200 55 45 / 0.8);
+}
+.btn-test:hover { --btn-bg: #dc463b; --btn-line: #dc463b; box-shadow: 0 14px 40px -14px rgb(220 70 59 / 0.9); }
+.btn-test[aria-current='page'] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #dc463b; }
+.header-test { gap: 9px; margin-right: -14px; }
+.test-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 0.25); }
+@media (prefers-reduced-motion: no-preference) {
+  .test-dot { animation: test-blink 2.4s var(--ease-io) infinite; }
+}
+@keyframes test-blink { 50% { opacity: 0.35; } }
+@media (max-width: 1020px) {
+  .header-test { display: none; }
+  .nav .nav-cta + .nav-cta { margin-top: 10px; }
+  .nav .nav-cta .btn-test { color: #fff; }
+}

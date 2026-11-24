@@ -12,6 +12,7 @@ for (const file of pages) {
   let h = header;
   // aktiven Menüpunkt markieren (nur echte Seiten, keine Anker)
   h = h.replace(new RegExp(`(<li><a href="${file}")>`), '$1 aria-current="page">');
+  if (file === 'softwaretest.html') h = h.replaceAll('class="btn btn-test btn-sm header-test" href="softwaretest.html"', 'class="btn btn-test btn-sm header-test" href="softwaretest.html" aria-current="page"').replace('<a class="btn btn-test" href="softwaretest.html">', '<a class="btn btn-test" href="softwaretest.html" aria-current="page">');
   if (file === 'buchen.html') h = h.replace('class="btn btn-primary btn-sm header-cta" href="buchen.html"', 'class="btn btn-primary btn-sm header-cta" href="buchen.html" aria-current="page"');
   html = html.replace(/<!-- @header -->[\s\S]*?<!-- \/@header -->/, `<!-- @header -->\n${h}\n<!-- /@header -->`);
   html = html.replace(/<!-- @footer -->[\s\S]*?<!-- \/@footer -->/, `<!-- @footer -->\n${footer}\n<!-- /@footer -->`);
