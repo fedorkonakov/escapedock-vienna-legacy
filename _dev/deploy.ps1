@@ -44,7 +44,8 @@ Pop-Location
 # 2. Auslieferbare Dateien in einen sauberen Ordner kopieren (ohne _dev, .git)
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage -Confirm:$false }
 New-Item -ItemType Directory -Force $stage | Out-Null
-$items = @("*.html", ".htaccess", "robots.txt", "sitemap.xml", "favicon.svg", "css", "js", "data", "img", "fonts", "evidence")
+# .htaccess fehlt bewusst: der Server lehnt das Anlegen per SFTP ab (Fehlercode 4, 24.11.2026).
+$items = @("*.html", "robots.txt", "sitemap.xml", "favicon.svg", "css", "js", "data", "img", "fonts", "evidence")
 foreach ($i in $items) { Copy-Item -Path (Join-Path $legacy $i) -Destination $stage -Recurse -Force }
 Write-Host "Bereit zum Upload: $stage"
 
