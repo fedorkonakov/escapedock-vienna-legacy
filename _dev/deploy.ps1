@@ -2,7 +2,8 @@
 #
 # 1. Einmalig WinSCP installieren:   winget install WinSCP.WinSCP
 # 2. Ordnerliste ansehen:            .\_dev\deploy.ps1 -List
-# 3. Hochladen:                      .\_dev\deploy.ps1 -RemoteDir "/<eigener Ordner>"
+# 3. Hochladen:                      .\_dev\deploy.ps1 -RemoteDir "/home/www/web/student/fedor"
+#    (Der Zugang startet in /home/www/web/student, dort liegt je Person ein Ordner mit dem Vornamen.)
 #
 # Das Passwort steht bewusst nirgends im Projekt. WinSCP fragt beim Verbinden danach.
 # Nur im eigenen Ordner arbeiten: der SFTP-Zugang sieht alle Studierendenordner.
