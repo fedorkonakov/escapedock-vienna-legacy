@@ -174,8 +174,8 @@
       "pre": "Upload per SFTP abgeschlossen",
       "steps": "https://fedor.it-tools.me/ öffnen, alle Seiten aufrufen, Footer-Version mit git log vergleichen, Softwaretest live ausführen.",
       "expected": "HTTPS ohne Warnung, Footer zeigt den getaggten Commit, A-32 und A-36 PASS",
-      "actual": "Noch nicht durchgeführt",
-      "status": "offen",
+      "actual": "Nicht durchführbar: Der SFTP-Server nahm am 24.11.2026 im eigenen Ordner keine Dateien und keine Ordner an (Fehlercode 4 \"Failure\", geprüft mit _dev/deploy.ps1 -Diag). Laut Rückmeldung des Lehrenden vom 26.11.2026 erfolgt die Abgabe über das GitHub-Repository, ein Deployment auf der Subdomain ist nicht mehr erforderlich.",
+      "status": "BLOCKED",
       "evidence": []
     }
   ]
