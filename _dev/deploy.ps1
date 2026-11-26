@@ -5,6 +5,8 @@
 # 3. Hochladen:                      .\_dev\deploy.ps1 -RemoteDir "/home/www/web/student/fedor"
 #    (Der Zugang startet in /home/www/web/student, dort liegt je Person ein Ordner mit dem Vornamen.)
 #
+# Server und Benutzer stehen nicht im Repository, sondern kommen aus zwei Umgebungsvariablen:
+#   $env:ED_SFTP_HOST = "<Server aus der Zugangsuebersicht>"; $env:ED_SFTP_USER = "<Benutzer>"
 # Das Passwort steht bewusst nirgends im Projekt. WinSCP fragt beim Verbinden danach.
 # Nur im eigenen Ordner arbeiten: der SFTP-Zugang sieht alle Studierendenordner.
 
@@ -19,6 +21,7 @@ $legacy = Split-Path -Parent $PSScriptRoot
 $stage = Join-Path (Split-Path -Parent $legacy) "deploy\legacy"
 $hostName = $env:ED_SFTP_HOST   # Server aus der Zugangsuebersicht der LV
 $user = $env:ED_SFTP_USER       # Benutzer aus der Zugangsuebersicht der LV
+if (-not $hostName -or -not $user) { throw "Bitte zuerst ED_SFTP_HOST und ED_SFTP_USER setzen (siehe Kopf dieser Datei)." }
 # Server-Schluessel (ssh-ed25519, SHA256), am 24.11.2026 mit ssh-keyscan gegengeprueft.
 # Nur der Hash, ohne Leerzeichen: Windows PowerShell 5.1 reicht Anfuehrungszeichen im Argument nicht an WinSCP weiter.
 $hostKey = "1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q"

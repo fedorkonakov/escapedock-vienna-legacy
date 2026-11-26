@@ -31,7 +31,24 @@ Header oder Footer ändern: `_dev/header.html` bzw. `_dev/footer.html` bearbeite
 `softwaretest.html` öffnen. Beim ersten Besuch läuft der Test automatisch, danach über "Erneut ausführen".
 Das Ergebnis lässt sich als CSV im Format der Testprotokoll-Vorlage exportieren.
 
+## Dokumentation
+
+| Datei | Inhalt |
+|---|---|
+| [`docs/DOKUMENTATION.md`](docs/DOKUMENTATION.md) | 13 Requirements, 36 automatische Tests, manuelles Testprotokoll M-01 bis M-07, Findings F-01 bis F-14 mit Ursache, Behebung und Nachtest |
+| `softwaretest.html` | dieselben Inhalte interaktiv, mit Testlauf im Browser |
+| `data/requirements.json`, `data/testprotokoll.json`, `data/findings.json` | Quelldaten der Dokumentation |
+| `evidence/` | Screenshots zu den manuellen Tests |
+
+Nach Änderungen an diesen Daten `node _dev/docs.mjs` ausführen, dann ist `docs/DOKUMENTATION.md` wieder aktuell.
+Jede Behebung eines Findings steht in einem eigenen Commit, die Commit-Nummer ist beim Finding vermerkt.
+
 ## Deployment
 
-`powershell -ExecutionPolicy Bypass -File .\_dev\deploy.ps1 -RemoteDir "/<Ordner>"` erzeugt `data/version.json` aus dem Git-Stand
-und lädt die Seite per SFTP hoch (WinSCP, das Passwort wird beim Verbinden abgefragt).
+`powershell -ExecutionPolicy Bypass -File .\_dev\deploy.ps1 -RemoteDir "/home/www/web/student/fedor"` erzeugt `data/version.json`
+aus dem Git-Stand und lädt die Seite per SFTP hoch (WinSCP). Server und Benutzer kommen aus den Umgebungsvariablen
+`ED_SFTP_HOST` und `ED_SFTP_USER`, das Passwort fragt WinSCP beim Verbinden ab.
+
+Stand 26.11.2026: Der Upload auf fedor.it-tools.me war nicht möglich, weil der SFTP-Server im eigenen Ordner keine Dateien
+annahm (Fehlercode 4, Diagnose mit `-Diag`). Nach Rückmeldung des Lehrenden erfolgt die Abgabe über dieses Repository
+(Testfall M-07 im Testprotokoll).
